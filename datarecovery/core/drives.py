@@ -107,7 +107,6 @@ def _fallback_partitions() -> list[Partition]:
             pass
     elif os.name == "nt":
         import ctypes
-        import ctypes.wintypes as wt
         bitmask = ctypes.windll.kernel32.GetLogicalDrives()
         for i in range(26):
             if not bitmask & (1 << i):

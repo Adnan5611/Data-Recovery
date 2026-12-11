@@ -50,11 +50,41 @@ photos, videos, audio/music and documents** from:
 
 Requires **Python 3.10+**.
 
+### Quickest way (no terminal knowledge needed)
+
+- **Windows:** double-click **`start.bat`**
+- **Linux / macOS:** run **`./start.sh`**
+
+Both create an isolated environment, install dependencies and launch the GUI.
+
+### Manual
+
 ```bash
 git clone https://github.com/Adnan5611/Data-Recovery.git
 cd Data-Recovery
 pip install -r requirements.txt
+python run.py        #  (Linux/macOS: python3 run.py)
 ```
+
+## Building a portable app / installer
+
+PyInstaller bundles Python + Qt into a self-contained folder that runs
+**without Python installed**:
+
+| Where you build | Command | You get |
+|---|---|---|
+| **Windows** | `scripts\build_windows.bat` | portable folder `dist\DataRecovery\` (`DataRecovery.exe`) |
+| **Windows installer** | install [Inno Setup 6](https://jrsoftware.org/isinfo.php), then `ISCC installer\DataRecovery.iss` | `installer\Output\DataRecovery-Setup.exe` ✅ proper installer with Start-menu + desktop shortcut |
+| **Linux** | `scripts/build_linux.sh` | portable folder `dist/DataRecovery/` |
+| **macOS** | `scripts/build_mac.sh` | app bundle `dist/DataRecovery.app` (zip it to share) |
+
+Notes:
+- Builds always target the machine they run on (build the Windows `.exe`
+  on Windows, the `.app` on a Mac).
+- **Debian/Ubuntu:** if PyInstaller complains about a missing
+  `libpython3.X.so`, run `sudo apt install libpython3.11` (adjust version),
+  or set `DR_EXTRA_DYNLOAD` to a directory of matching extension modules —
+  see the comment at the top of `DataRecovery.spec`.
 
 ## Usage
 

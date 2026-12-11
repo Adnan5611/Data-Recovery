@@ -12,12 +12,11 @@ import plistlib
 import sqlite3
 import sys
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Optional
 
 from .models import FoundItem, category_for_ext, KIND_IOS
-from .recovery import sanitize_relative
 
 
 @dataclass

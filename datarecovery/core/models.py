@@ -1,7 +1,7 @@
 """Shared data models for the recovery toolkit."""
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Optional
 
 # Category keys

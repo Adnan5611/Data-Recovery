@@ -3,11 +3,9 @@ from __future__ import annotations
 
 import sys
 
-from PySide6.QtCore import Qt
 from PySide6.QtGui import QAction, QKeySequence
 from PySide6.QtWidgets import (
-    QApplication, QLabel, QMainWindow, QMessageBox, QTabWidget, QVBoxLayout,
-    QWidget,
+    QApplication, QMainWindow, QMessageBox, QTabWidget,
 )
 
 from .. import __app_name__, __version__

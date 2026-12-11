@@ -19,7 +19,7 @@ import sys
 from .core import android, iosbackup, trash
 from .core.carve import ScanError, deep_scan
 from .core.drives import list_partitions
-from .core.models import CATEGORY_LABELS, FoundItem, human_size
+from .core.models import FoundItem, human_size
 from .core.quickscan import quick_scan
 from .core.recovery import recover_items
 
@@ -138,7 +138,7 @@ def cmd_android_mounts(_args) -> int:
     print("Mounted storages that look like an Android device:")
     for p in found:
         print(f"  - {p}")
-    print(f"\nScan one with: quick \"<path>\"")
+    print("\nScan one with: quick \"<path>\"")
     return 0
 
 

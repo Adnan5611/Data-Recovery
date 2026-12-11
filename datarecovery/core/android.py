@@ -9,11 +9,9 @@ Two ways to reach a phone's data:
 from __future__ import annotations
 
 import os
-import re
 import shutil
 import subprocess
 import sys
-import time
 from typing import Callable, Optional
 
 from .models import FoundItem, category_for_ext, KIND_ADB
